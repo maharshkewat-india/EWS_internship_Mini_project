@@ -1,0 +1,1 @@
+# EWS_internship_Mini_project

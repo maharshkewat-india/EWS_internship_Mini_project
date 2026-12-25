@@ -1,0 +1,71 @@
+Finding 1
+
+Title: VSFTPD 2.3.4 backdoor
+Affected system: Metasploitable 2
+Port / service / version: 21/tcp - FTP - vsftpd 2.3.4
+CVE: CVE-2011-2523
+CVSS version and score: CVSS 3.1 - 9.8 Critical
+Evidence: ftp-vsftpd-backdoor.txt reported uid=0(root) after the id command
+Impact: Possible unauthorized remote root command execution
+Priority: Critical
+Fix: Remove or replace VSFTPD 2.3.4; block port 21 or restrict access to SFTP
+
+Finding 2
+
+Title: Samba 3.0.20-Debian legacy exposure
+Affected system: Metasploitable 2
+Port / service / version: 139 and 445/tcp - Samba 3.0.20-Debian
+CVE: CVE-2007-2447
+CVSS version and score: CVSS 2.0 - 6.0 Medium
+Evidence: samba-os-discovery.txt identified the exact Samba version; smb-vuln.txt was negative or inconclusive
+Impact: Share access or command execution may be possible only under vulnerable configurations
+Priority: Medium
+Fix: Upgrade Samba, restrict SMB to approved hosts, remove unused shares and enforce least privilege
+
+Finding 3
+
+Title: Root bind shell on port 1524
+Affected system: Metasploitable 2
+Port / service / version: 1524/tcp - Ingreslock / Metasploitable root shell
+CVE: No specific CVE confirmed
+CVSS version and score: No CVSS assigned; local Critical priority
+Evidence: full-port-version-scan.txt labels port 1524 as a Metasploitable root shell
+Impact: A reachable bind shell could provide direct system control
+Priority: Critical
+Fix: Remove or disable the bind-shell service, rebuild the host and block port 1524
+
+Finding 4
+
+Title: Trojaned UnrealIRCd service
+Affected system: Metasploitable 2
+Port / service / version: 6667 and 6697/tcp - UnrealIRCd
+CVE: No specific CVE confirmed
+CVSS version and score: No CVSS assigned; local Critical priority
+Evidence: nmap-vuln.txt states that it looks like a trojaned UnrealIRCd version
+Impact: Possible unauthorized backdoor or remote command capability
+Priority: Critical
+Fix: Remove UnrealIRCd, rebuild the server and verify package integrity and persistence
+
+Finding 5
+
+Title: Cleartext Telnet remote administration
+Affected system: Metasploitable 2
+Port / service / version: 23/tcp - Linux telnetd
+CVE: No specific CVE required
+CVSS version and score: No CVSS assigned; local High priority
+Evidence: full-port-version-scan.txt identifies Linux telnetd on port 23
+Impact: Network interception can expose credentials and session content
+Priority: High
+Fix: Disable Telnet and use SSH with key-based authentication and firewall restrictions
+
+Finding 6
+
+Title: Legacy Apache/PHP web stack
+Affected system: Metasploitable 2
+Port / service / version: 80/tcp - Apache 2.2.8 and PHP 5.2.4
+CVE: CVE-2011-3192 and CVE-2008-0599
+CVSS version and score: CVE-2011-3192 7.8 High CVSS v2; CVE-2008-0599 9.8 Critical CVSS 3.1
+Evidence: Nikto and headers found an outdated stack, phpinfo, directory listings, TRACE and missing security headers
+Impact: Information disclosure or denial of service; possible code execution only if the PHP condition is reachable
+Priority: High
+Fix: Replace Apache/PHP, remove phpinfo and index listings, disable TRACE/WebDAV and enforce modern TLS

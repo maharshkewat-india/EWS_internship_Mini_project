@@ -1,0 +1,22 @@
+Report Checklist - 5 to 8 Pages
+
+1. Cover page: title, name, batch, date
+2. Executive summary: 5 to 8 lines in plain English
+3. Scope and rules of engagement
+4. Method and tools used
+5. Passive reconnaissance findings
+6. Open ports and services table
+7. At least five findings
+8. Prioritized fixes
+9. Conclusion
+
+Submission ZIP
+
+YourName_MiniProject.zip
+- Report.pdf
+- Screenshots S1.png to S6.png
+- This Cybersecurity-Mini-Project folder
+
+Example ZIP command:
+cd ~
+zip -r YourName_MiniProject.zip Cybersecurity-Mini-Project

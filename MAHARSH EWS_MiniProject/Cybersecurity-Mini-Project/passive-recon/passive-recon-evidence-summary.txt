@@ -1,0 +1,37 @@
+Passive Reconnaissance Evidence Summary
+
+Source date: 25 December 2026
+Target domain: nmap.org
+
+WHOIS
+- Registrar: Dynadot Inc
+- Creation date: 18 January 1999
+- Expiry date: 18 January 2032
+- Name servers: ns1.linode.com through ns5.linode.com
+
+DNS
+- A: 50.116.1.184
+- MX: Google Mail servers
+- NS: ns1.linode.com through ns5.linode.com
+- TXT: SPF record and Google site-verification record
+
+Certificate transparency
+- Source: nmap-org-certificates.json
+- Successful JSON records: 88
+- Verified subdomains:
+  - nmap.org
+  - www.nmap.org
+  - issues.nmap.org
+  - svn.nmap.org
+  - www.svn.nmap.org
+
+Browser-search and certificate evidence
+- A real browser screenshot was captured for the exact guide search: site:nmap.org filetype:pdf.
+- The screenshot is saved as screenshots/S2.png.
+- Results visibly include public nmap.org PDF documents.
+- Certificate subdomains were recorded separately from nmap-org-certificates.json.
+
+Evidence screenshot
+- S2.png is the real browser search screenshot.
+- It is not a generated text summary.
+- The screenshot visibly shows the DuckDuckGo search query and returned nmap.org PDF results.

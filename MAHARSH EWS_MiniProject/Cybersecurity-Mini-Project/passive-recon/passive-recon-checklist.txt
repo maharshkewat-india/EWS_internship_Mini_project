@@ -1,0 +1,19 @@
+Passive Reconnaissance Checklist
+
+1. Open nmap-org-whois.txt and record:
+   - Registrar name
+   - Creation date
+   - Expiry date
+   - Name servers
+
+2. Open nmap-org-A.txt, MX.txt, NS.txt, and TXT.txt.
+   - A: IPv4 address
+   - MX: Mail servers
+   - NS: Authoritative name servers
+   - TXT: Security and verification records
+
+3. Open nmap-org-certificates.json.
+   - Record at least four subdomains.
+   - Explain how an attacker could misuse each fact.
+
+4. In a browser, search: sitemap.org filetype:pdf

@@ -1,0 +1,28 @@
+Nmap.org Subdomain and Certificate Facts
+
+Verified certificate names were extracted from nmap-org-certificates.json (88 certificate records).
+
+1. nmap.org
+   Public/internal: Public primary domain.
+   Information disclosed: Canonical website and public infrastructure name.
+   Misuse: An attacker can use it as a confirmed target for public-service reconnaissance or phishing.
+
+2. www.nmap.org
+   Public/internal: Public web hostname.
+   Information disclosed: The main website is the active public web service.
+   Misuse: A subdomain list enables testing obsolete or forgotten web components for vulnerabilities.
+
+3. issues.nmap.org
+   Public/internal: Likely public issue-tracking or reporting hostname.
+   Information disclosed: A service purpose and possible project workflow are visible.
+   Misuse: It may reveal project names or public issue data useful for targeted social engineering.
+
+4. svn.nmap.org
+   Public/internal: Likely public legacy source-control or project-hosting hostname.
+   Information disclosed: A legacy service name and naming pattern are visible.
+   Misuse: Forgotten legacy infrastructure can be identified and checked for outdated software.
+
+5. www.svn.nmap.org
+   Public/internal: Public legacy/alias hostname.
+   Information disclosed: It appears to be an alias or alternate legacy source-access name.
+   Misuse: It enlarges the attack surface and should be removed or hardened if no longer required.

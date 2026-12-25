@@ -1,0 +1,176 @@
+Cybersecurity Mini Project - Viva Preparation
+
+Student: MAHARSH KEWAT
+Batch: Batch 4
+Target: Metasploitable 2 - 192.168.164.130
+Lab: VirtualBox Host-only - 192.168.164.0/24
+
+## 60-Second Project Summary
+
+I assessed an intentionally vulnerable Metasploitable 2 virtual machine only on an isolated VirtualBox Host-only network. The Kali host was 192.168.164.131 and the target was 192.168.164.130. I performed passive reconnaissance, host discovery, a quick Nmap scan, a full TCP scan with service detection, vulnerability scripts, FTP and Samba checks, Nikto web analysis, and CVE/CVSS research. The quick scan found 18 open TCP ports and the full scan found 30. The highest evidence-backed finding was the VSFTPD 2.3.4 backdoor, which Nmap confirmed by returning uid=0(root). I also found a port 1524 bind shell, a possible trojaned UnrealIRCd service, Telnet exposure, Samba 3.0.20-Debian, and an outdated Apache/PHP web stack. The remediation priority is to isolate or retire the host, remove confirmed remote-access paths, disable unused legacy services, and rebuild with supported software.
+
+## Core Viva Questions
+
+1. What is the difference between passive and active reconnaissance?
+
+Answer: Passive reconnaissance uses public records or observations without connecting to the target, such as WHOIS, DNS, certificate records and public documents. Active reconnaissance communicates with the target, such as Nmap ping scans and port scans. In this project, nmap.org WHOIS/DNS work was passive; scanning 192.168.164.130 was active and limited to the lab network.
+
+2. What is the difference between vulnerability, threat, and risk?
+
+Answer: A vulnerability is a weakness, such as VSFTPD 2.3.4 or an exposed Telnet service. A threat is something that could exploit it, such as an attacker or malicious scan. Risk is the chance and impact of that exploitation. For example, VSFTPD 2.3.4 is a vulnerability, an external attacker is the threat, and root shell access with no network restriction is a high-impact risk.
+
+3. What was the project scope?
+
+Answer: The scope was only Metasploitable 2 at 192.168.164.130 on the 192.168.164.0/24 Host-only network. Internet targets, college/home networks and harmful exploit payloads were outside scope. No operational exploit was run except for Nmap NSE validation that itself returned shell evidence for VSFTPD.
+
+4. How did you discover the target and live hosts?
+
+Answer: I used nmap -sn 192.168.164.0/24. Host discovery found 192.168.164.1, .2, .130, .254 and .131; the Metasploitable target was .130 and Kali was .131. The exact details are in host-discovery.txt and interfaces.txt.
+
+5. Why did the all-port scan show more ports than the quick scan?
+
+Answer: The quick scan used -T4 -F and checked only common ports. The full scan used -p- and checked all 65,535 TCP ports. The full scan found additional services such as ports 1524, 3632, 6667, 6697 and 8180. It found 30 open ports compared with 18 in the quick scan.
+
+6. What does -sV do and why does it matter?
+
+Answer: -sV performs service and version detection. It matters because exact names and versions are needed to compare software with CVE records and avoid reporting a vulnerability only from the port number. For example, it identified VSFTPD 2.3.4, Samba 3.0.20-Debian and Apache 2.2.8.
+
+7. What is -T4 and -F?
+
+Answer: -T4 is a faster timing template for scanning, while -F means fast mode and limits the scan to common ports. It is useful for a quick initial view but may miss less common services. That is why the full all-port scan was also performed.
+
+8. What is a CVE and what is CVSS?
+
+Answer: CVE is a public identifier for a known vulnerability or exposure. CVSS is a standard numerical score for vulnerability severity and impact. CVSS should be combined with exact service version and environmental context rather than used alone.
+
+9. What CVSS did you record for the VSFTPD finding?
+
+Answer: CVE-2011-2523 has CVSS 9.8 Critical in the saved CVSS 3.1 record. The vector is AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. The FTP Nmap script directly returned uid=0(root) as exploit evidence.
+
+10. What was the exact Samba finding?
+
+Answer: Port 139 and 445 showed Samba 3.0.20-Debian. CVE-2007-2447 has a CVSS 2.0 score of 6.0 Medium in the saved record. It depends on particular Samba/MS-RPC configuration. The smb-vuln scripts were negative or inconclusive, so remote command execution was not operationally confirmed.
+
+11. What is a false negative? Give an example from this project.
+
+Answer: A false negative means a check suggests that a weakness is absent when it may still exist. The Samba vulnerability scripts returned false or failed in some cases, but they did not prove the Samba service was safe because exact version and configuration context also matter. A negative script result is therefore not a false-negative result unless a specific test was expected and failed, but it is an inconclusive result that must not be overreported as proof of safety.
+
+12. What did Nikto show on port 80?
+
+Answer: Nikto identified Apache 2.2.8 and PHP 5.2.4.2ubuntu5.10, directory indexing, TRACE enabled, phpinfo.php exposure, phpMyAdmin paths, missing security headers and an outdated web stack. It is a configuration and exposure finding, not proof that every identified old package was automatically exploitable.
+
+13. What does phpinfo.php expose?
+
+Answer: It can expose server paths, PHP settings, loaded modules, environment details and software versions. Attackers can use those details to plan a targeted attack or find configuration mistakes.
+
+14. Which Apache CVE and score did you record?
+
+Answer: CVE-2011-3192 is recorded with CVSS 7.8 High for Apache Range-header denial of service in the CVSS 2.0 record. It affected vulnerable Apache 1.3 and 2.x ranges. Exact exploitability on the test host was not operationally verified.
+
+15. Which PHP CVE and score did you record?
+
+Answer: CVE-2008-0599 is recorded as CVSS 9.8 Critical for PHP before 5.2.6, and the target ran PHP 5.2.4. It describes a CGI configuration issue that could allow code execution. It should not be reported as confirmed exploitation without a configuration-specific test.
+
+16. What evidence supported the port 1524 finding?
+
+Answer: The full-port-version-scan.txt labeled 1524/tcp as Metasploitable root shell or ingreslock. This is strong service evidence, but no live connection and command capture was saved, so I describe it as a critical bind-shell exposure rather than an operationally verified shell session.
+
+17. What evidence supported the UnrealIRCd finding?
+
+Answer: The nmap-vuln.txt script explicitly said that the host looked to run a trojaned UnrealIRCd version on 6667. This is strong Nmap indication, but no separate CVE or package-integrity verification was saved.
+
+18. Why is Telnet dangerous?
+
+Answer: Telnet sends session and login information in cleartext. Credentials and commands can be intercepted or modified on an untrusted network. The safer alternative is SSH with keys and firewall restrictions.
+
+19. Why was NFS considered medium or unverified rather than confirmed critical?
+
+Answer: The full scan confirmed that NFS 2-4 and RPC mount services were reachable, but no showmount/export/read/write evidence was saved. The risk depends on actual export permissions, so the finding was recorded as a potential exposure requiring verification.
+
+20. What were the passive reconnaissance results?
+
+Answer: WHOIS showed Dynadot Inc. as registrar, creation date 1999-01-18 and expiry date 2032-01-18. Name servers were ns1 through ns5.linode.com. DNS showed 50.116.1.184, Google MX servers and SPF/site-verification TXT records. Certificate transparency records were successfully fetched and contained nmap.org, www.nmap.org, issues.nmap.org, svn.nmap.org and www.svn.nmap.org.
+
+21. What are attack-surface risks from subdomain certificate information?
+
+Answer: Certificate records can reveal public hostnames, legacy services and naming patterns. An attacker could build a target list or test forgotten hosts. The same information does not prove those hosts are vulnerable; it only increases reconnaissance and should lead to inventory, monitoring and removal of unused assets.
+
+22. What is the difference between Nmap NSE and Nikto?
+
+Answer: Nmap NSE uses scripts for network/service checks and vulnerability indicators. Nikto is a web server scanner that checks common files, directories, headers, known issues and server configuration. They provide different evidence and can produce false positives, so output should be interpreted with exact versions.
+
+23. What is a false positive in this project?
+
+Answer: A script or scanner finding may be incorrect when the service is not actually vulnerable or a configuration differs. Nikto may report issues based on exposed names or headers without proving exploitation. Every result should be validated with version evidence and manual research.
+
+24. Which finding would you fix first and why?
+
+Answer: First isolate or rebuild the Metasploitable host because it contains multiple direct compromise paths. Then remove or replace VSFTPD 2.3.4 and port 1524, remove or rebuild UnrealIRCd, disable Telnet and legacy services, upgrade Samba, restrict NFS and replace Apache/PHP. Rebuilding is more appropriate than incremental patching for this deliberately vulnerable legacy host.
+
+25. How did you prioritize findings?
+
+Answer: I used evidence certainty, remote reachability and potential impact. VSFTPD received Critical because it returned root shell evidence. Port 1524 and UnrealIRCd received locally Critical risk based on strong service indicators. Telnet was High for cleartext exposure. Samba was Medium due to the CVSS record and inconclusive NSE result. NFS was Medium because exports were not tested.
+
+26. What is CVSS environmental context?
+
+Answer: CVSS can describe intrinsic vulnerability severity, but real risk also depends on the network position, authentication, exposure, required privileges and business impact. That is why a lab-only finding should not be presented as equal to a finding on an internet-facing production system.
+
+27. Why should Metasploitable 2 not be put on a bridged or NAT network?
+
+Answer: It contains known backdoors and legacy services, so external exposure could allow unauthorized compromise. It should remain only on an isolated Host-only or private lab network.
+
+28. What remediation would you recommend for the web server?
+
+Answer: Replace Apache and PHP with supported versions, remove phpinfo.php and unnecessary test/admin files, disable directory listing and TRACE, restrict phpMyAdmin, enable modern security headers and HTTPS, and patch or rebuild the application server.
+
+29. What remediation would you recommend for FTP?
+
+Answer: Remove or replace VSFTPD 2.3.4, block port 21 or allow only an approved network, and prefer SFTP or a supported secure FTP implementation with least-privilege accounts and key or strong authentication.
+
+30. What did you learn from this project?
+
+Answer: A complete assessment needs exact versions, multiple evidence sources and careful interpretation. All-port scanning increases coverage, negative Nmap scripts do not prove safety, CVSS records require configuration context, and confirmed remote command/access paths should be remediated first.
+
+## Quick Definitions
+
+- Reconnaissance: Gathering information about a target.
+- Enumeration: Identifying accounts, shares, services and system details.
+- Vulnerability: A weakness that could be exploited.
+- Exploit: Code or a process that takes advantage of a weakness.
+- CVE: Public catalog identifier for a known vulnerability.
+- CVSS: Standard score for vulnerability severity.
+- NSE: Nmap Scripting Engine used for detailed service checks.
+- False negative: A test misses a weakness that exists.
+- False positive: A test reports a weakness that is not actually present.
+- Attack surface: Network, service, application and configuration exposure available to an attacker.
+- Least privilege: Giving a user or service only the access needed for its task.
+- Defense in depth: Using multiple independent security controls.
+
+## Key Numbers for the Viva
+
+- Target: 192.168.164.130
+- Kali: 192.168.164.131
+- Lab subnet: 192.168.164.0/24
+- Quick scan: 18 open TCP ports
+- Full scan: 30 open TCP ports
+- VSFTPD: port 21, 2.3.4, CVE-2011-2523, 9.8 Critical
+- Samba: ports 139/445, 3.0.20-Debian, CVE-2007-2447, 6.0 Medium
+- Telnet: port 23
+- Apache: port 80, 2.2.8
+- PHP: 5.2.4; CVE-2008-0599, 9.8 Critical for affected versions
+- Bind shell: port 1524
+- UnrealIRCd: ports 6667/6697
+- NFS: port 2049, exports not verified
+- Tomcat: port 8180
+
+## Questions You Should Ask the Examiner
+
+If a question is unclear, respond with:
+
+- “The saved evidence supports X, but it does not prove Y.”
+- “This scan script gave an indicator, not an exploitation confirmation.”
+- “I would verify that with a live authorized lab test before assigning a higher priority.”
+
+## Final 30-Second Revision
+
+The project assessed 192.168.164.130 inside an isolated Host-only network. The quick scan showed 18 open ports and the full scan showed 30. The strongest finding was VSFTPD 2.3.4, with CVE-2011-2523 and direct root-shell evidence. Additional findings included port 1524, UnrealIRCd, Samba, Telnet, NFS, and legacy Apache/PHP. The first actions are isolation or rebuild, removal of backdoors and bind shells, service minimization, supported software upgrades and network restrictions.

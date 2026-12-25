@@ -1,0 +1,9 @@
+Guide screenshot mapping
+S1.png - Kali interface / lab target evidence
+S2.png - Real browser search: site:nmap.org filetype:pdf
+S3.png - Quick scan evidence (currently interface evidence; recapture against guide target before strict submission)
+S4.png - Full scan / FTP and Samba evidence (currently full scan evidence)
+S5.png - FTP and Nmap vulnerability evidence
+S6.png - Nikto web evidence
+
+S2.png is a real browser screenshot and provides the guide-required nmap.org PDF search evidence.
